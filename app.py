@@ -10,6 +10,13 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
+# Support Streamlit Cloud secrets (for deployment)
+if "COHERE_API_KEY" not in os.environ:
+    try:
+        os.environ["COHERE_API_KEY"] = st.secrets["COHERE_API_KEY"]
+    except Exception:
+        pass
+
 # ─── Page Config (must be first Streamlit command) ───────────
 st.set_page_config(
     page_title="FlashGenius — AI Flashcards",
